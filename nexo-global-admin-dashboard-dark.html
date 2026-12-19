@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXO GLOBAL | Admin Dashboard Demo</title>
+<style>
+:root{--bg:#071426;--panel:#10233b;--panel2:#142a45;--gold:#d8ad55;--text:#f4f6fa;--muted:#a8b5c6;--line:#29405a;--green:#48bd8b;--amber:#e6b65e;--red:#e47b7b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#050f1e;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;z-index:5}
+.brand{font-size:21px;font-weight:800;letter-spacing:2px;padding:4px 12px 30px;color:#fff}.brand span{color:var(--gold)}
+.admin-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#7f91a8;padding:0 12px 12px}
+nav a{display:block;text-decoration:none;color:#bdc9d8;padding:12px;border-radius:8px;margin:3px 0;font-size:14px}
+nav a.active,nav a:hover{background:#172d49;color:#fff}nav a.active{border-left:3px solid var(--gold);padding-left:9px}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 12px 0;color:#8798ad;font-size:11px;line-height:1.7}
+.main{margin-left:245px;padding:29px 34px 50px;max-width:1600px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}
+h1{font-size:27px;margin:0 0 6px;color:#fff}.sub{font-size:13px;color:var(--muted)}
+.profile{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}.avatar{width:38px;height:38px;border-radius:50%;background:#3c3424;border:1px solid #80683b;color:var(--gold);display:grid;place-items:center}
+.demo{background:#302817;border:1px solid #796036;color:#f0d9a8;border-radius:10px;padding:13px 16px;font-size:12px;line-height:1.55;margin-bottom:22px}.demo strong{display:block;font-size:13px;margin-bottom:3px;color:#ffdc91}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.metric-label{font-size:12px;color:var(--muted);margin-bottom:10px}.metric{font-size:25px;font-weight:750;color:#fff}.metric-note{font-size:11px;color:#91a2b7;margin-top:7px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 12px;gap:10px}h2{font-size:17px;margin:0;color:#fff}.small{font-size:12px;color:var(--muted)}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #223851;font-size:12px}th{color:#aab8c9;font-weight:650;background:#142a44}td{color:#e2e8f0}tr:last-child td{border-bottom:0}.name{font-weight:700;color:#fff}
+.status{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:700;background:#153d35;color:#79dfb2}.pending{background:#493719;color:#f2cb7d}.review{background:#1b3654;color:#9ec9f5}
+.notice{margin-top:20px;padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:#0d1d31;color:#aebccd;font-size:12px;line-height:1.65}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:24px 22px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:15px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 7px 13px;font-size:19px}.admin-tag{display:none}nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:2px}nav a{white-space:nowrap;padding:9px 11px;font-size:12px}.nav-spacer{display:none}.side-bottom{display:none}.main{margin:0;padding:20px 14px 35px}.top{align-items:flex-start}h1{font-size:22px}.profile .role{display:none}.grid{gap:10px}.card{padding:14px}.metric{font-size:21px}.section-head{align-items:flex-start;flex-direction:column;gap:5px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="brand">NEXO <span>GLOBAL</span></div>
+<div class="admin-tag">Management workspace</div>
+<nav aria-label="Admin navigation">
+<a class="active" href="#overview">Overview</a><a href="#customers">Customers</a><a href="#plans">Investment plans</a><a href="#transactions">Transactions</a><a href="#portfolio">Portfolio overview</a><a href="#reports">Reports</a><a href="#settings">Settings</a>
+</nav>
+<div class="side-bottom">PRIVATE ADMIN AREA<br>Prototype interface · Demo data only</div>
+</aside>
+<main class="main" id="overview">
+<header class="top"><div><h1>Dashboard overview</h1><div class="sub">Welcome to the NEXO GLOBAL management workspace.</div></div><div class="profile"><div class="avatar">NG</div><div><div>Admin user</div><div class="role" style="font-size:11px;color:var(--muted);font-weight:400">Administrator</div></div></div></header>
+<div class="demo"><strong>Prototype / demo mode</strong>All figures and customer records below are fictional examples. This dashboard is not connected to customer accounts, banks, wallets, payment providers or investment systems. It cannot process deposits, withdrawals or investment decisions.</div>
+<section class="grid" aria-label="Summary metrics">
+<div class="card"><div class="metric-label">Registered customers</div><div class="metric">1,248</div><div class="metric-note">Illustrative demo figure</div></div>
+<div class="card"><div class="metric-label">Pending reviews</div><div class="metric">18</div><div class="metric-note">Illustrative demo figure</div></div>
+<div class="card"><div class="metric-label">Demo portfolio value</div><div class="metric">$842,650</div><div class="metric-note">Not actual customer funds</div></div>
+<div class="card"><div class="metric-label">Requests to review</div><div class="metric">7</div><div class="metric-note">No real requests received</div></div>
+</section>
+<div class="section-head" id="customers"><h2>Recent customer registrations</h2><span class="small">Sample records only</span></div>
+<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Registration date</th><th>Selected plan</th><th>Account status</th></tr></thead><tbody>
+<tr><td class="name">Sample Customer 01</td><td>NG-DEMO-001</td><td>18 Dec 2026</td><td>Elementary</td><td><span class="status">Example active</span></td></tr>
+<tr><td class="name">Sample Customer 02</td><td>NG-DEMO-002</td><td>17 Dec 2026</td><td>Compound</td><td><span class="status pending">Example pending</span></td></tr>
+<tr><td class="name">Sample Customer 03</td><td>NG-DEMO-003</td><td>16 Dec 2026</td><td>Diamond</td><td><span class="status review">Example review</span></td></tr>
+</tbody></table></div>
+<div class="section-head" id="transactions"><h2>Recent transaction activity</h2><span class="small">Illustrative entries · not real transactions</span></div>
+<div class="table-wrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Activity</th><th>Amount</th><th>Status</th><th>Review</th></tr></thead><tbody>
+<tr><td>DEMO-TX-1041</td><td>Sample Customer 01</td><td>Deposit example</td><td>$500.00</td><td><span class="status pending">Pending example</span></td><td>Not enabled</td></tr>
+<tr><td>DEMO-TX-1038</td><td>Sample Customer 02</td><td>Withdrawal example</td><td>$150.00</td><td><span class="status review">Review example</span></td><td>Not enabled</td></tr>
+<tr><td>DEMO-TX-1032</td><td>Sample Customer 03</td><td>Deposit example</td><td>$1,000.00</td><td><span class="status">Completed example</span></td><td>Not enabled</td></tr>
+</tbody></table></div>
+<div class="section-head" id="plans"><h2>Investment plan overview</h2><span class="small">Plan names supplied for the concept</span></div>
+<div class="table-wrap"><table><thead><tr><th>Plan</th><th>Asset focus</th><th>Configuration</th><th>Availability</th></tr></thead><tbody>
+<tr><td class="name">Elementary</td><td>To be defined</td><td>Terms not configured</td><td><span class="status review">Draft</span></td></tr>
+<tr><td class="name">Compound</td><td>To be defined</td><td>Terms not configured</td><td><span class="status review">Draft</span></td></tr>
+<tr><td class="name">Diamond</td><td>To be defined</td><td>Terms not configured</td><td><span class="status review">Draft</span></td></tr>
+<tr><td class="name">Gold</td><td>To be defined</td><td>Terms not configured</td><td><span class="status review">Draft</span></td></tr>
+<tr><td class="name">Platinum</td><td>To be defined</td><td>Terms not configured</td><td><span class="status review">Draft</span></td></tr>
+</tbody></table></div>
+<div class="section-head" id="portfolio"><h2>Portfolio categories</h2><span class="small">No live holdings connected</span></div>
+<section class="grid"><div class="card"><div class="metric-label">Digital assets</div><div class="metric">—</div><div class="metric-note">No wallet connection</div></div><div class="card"><div class="metric-label">Real estate</div><div class="metric">—</div><div class="metric-note">No property records</div></div><div class="card"><div class="metric-label">Precious metals</div><div class="metric">—</div><div class="metric-note">No custody records</div></div><div class="card"><div class="metric-label">Commodities</div><div class="metric">—</div><div class="metric-note">No asset records</div></div></section>
+<div class="section-head" id="reports"><h2>Reports and oversight</h2></div><div class="card"><div class="small">Reporting workspace</div><p style="font-size:13px;line-height:1.65;margin-bottom:0">Performance reports, audit trails, customer statements and compliance records require verified data sources and secure backend services before real use.</p></div>
+<div class="section-head" id="settings"><h2>System settings</h2></div><div class="card"><div class="small">Configuration status</div><p style="font-size:13px;line-height:1.65;margin-bottom:0">Authentication, staff permissions, customer privacy controls, payment integrations and investment-system connections are not configured in this prototype.</p></div>
+<div class="notice">Security note: this is a visual front-end prototype. Do not enter real customer information, passwords, bank details, wallet addresses or transaction data. A production admin system needs secure authentication, role-based access, audit logging, server-side validation and compliant financial operations.</div>
+</main>
+</body>
+</html>
