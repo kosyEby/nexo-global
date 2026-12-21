@@ -1,31 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NEXO GLOBAL customer portal prototype">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXO GLOBAL | Customer Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#07152e;--navy2:#10264a;--panel:#142e56;--blue:#24518b;--gold:#e9c66b;--ink:#f6f8fc;--muted:#b9c6d9;--line:rgba(255,255,255,.14);--green:#83ddb0}*{box-sizing:border-box}body{margin:0;background:#08152d;color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1100px,92%);margin:auto}.top{background:#061126;border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:850;font-size:21px;letter-spacing:.5px}.brand span{color:var(--gold)}.tag{font-size:10px;letter-spacing:1.8px;color:var(--muted);display:block}.nav a{color:var(--muted);text-decoration:none;font-size:13px}.hero{padding:42px 0 25px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px}.hero h1{font-size:clamp(29px,5vw,42px);line-height:1.12;margin:8px 0}.hero p{color:var(--muted);max-width:650px;margin:0}.notice{margin:22px 0;background:#382f19;border:1px solid #a88b42;border-radius:13px;padding:15px 17px;color:#f6e7bc}.notice strong{display:block;margin-bottom:4px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card{background:linear-gradient(145deg,#17365f,#10264a);border:1px solid var(--line);border-radius:15px;padding:18px}.card small{display:block;color:var(--muted);font-size:12px}.value{font-size:25px;font-weight:850;margin:6px 0}.muted{color:var(--muted);font-size:12px}.section{margin:27px 0}.section h2{font-size:20px;margin:0 0 12px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.plan{background:#10264a;border:1px solid var(--line);border-radius:14px;padding:17px}.plan h3{margin:0 0 5px}.plan p{margin:0;color:var(--muted);font-size:13px}.status{display:inline-block;margin-top:12px;border-radius:20px;padding:4px 9px;background:#263c5c;color:#e8d69f;font-size:10px;font-weight:800;letter-spacing:.6px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--gold);color:#17233a}.secondary{background:#203b62;color:white;border:1px solid var(--line)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:500px;background:#10264a}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line);font-size:13px}th{background:#1c3b67;color:#f5e5b8}td{color:#e4eaf4}.foot{border-top:1px solid var(--line);margin-top:35px;padding:22px 0 35px;color:#9eacc1;font-size:12px}.hidden{display:none}.formbox{max-width:460px;margin:22px auto;background:#10264a;border:1px solid var(--line);border-radius:16px;padding:22px}.formbox label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}.formbox input{width:100%;padding:12px;border-radius:9px;border:1px solid #496184;background:#081a35;color:white;font:inherit}.formbox .btn{width:100%;margin-top:15px}.formbox p{color:var(--muted);font-size:12px}.back{color:var(--gold);text-decoration:none;font-size:13px}@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr}.nav{min-height:65px}.nav a{font-size:12px}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.value{font-size:21px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#07152e;color:#f6f8fc}
+header{padding:22px;background:#102448;text-align:center;font-size:22px;font-weight:bold;color:#e9c66b}
+main{max-width:520px;margin:35px auto;padding:20px}
+.card{background:#142e56;padding:25px;border-radius:14px}
+h1{font-size:25px}
+p{color:#c5d0e0;line-height:1.5}
+label{display:block;margin:16px 0 7px}
+input{width:100%;padding:13px;border-radius:7px;border:1px solid #7185a5;font-size:16px}
+button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:7px;background:#e9c66b;color:#17223a;font-weight:bold;font-size:16px}
+.secondary{background:#29466e;color:white}
+.hidden{display:none}
+.notice{margin-top:15px;color:#e9c66b;line-height:1.5}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand">NEXO <span>GLOBAL</span><small class="tag">CUSTOMER PORTAL</small></div><a href="index.html">← Main website</a></div></header>
-<main class="wrap">
-<section class="hero"><div class="eyebrow">CUSTOMER EXPERIENCE PREVIEW</div><h1>Your investment overview</h1><p>A simple place to review account information, explore plan details and understand portfolio reporting.</p></section>
-<div class="notice"><strong>Prototype / demo mode</strong>This is a visual customer-portal preview. All names, balances and activity are fictional examples. No account is created, no information is saved or transmitted, and deposits, withdrawals or investments are not available.</div>
-<div id="dashboard">
-<section class="grid"><article class="card"><small>Portfolio value</small><div class="value">$10,000.00</div><div class="muted">Illustrative sample only</div></article><article class="card"><small>Invested amount</small><div class="value">$8,500.00</div><div class="muted">Fictional example</div></article><article class="card"><small>Available balance</small><div class="value">$1,500.00</div><div class="muted">Not withdrawable funds</div></article><article class="card"><small>Account status</small><div class="value" style="color:var(--green)">Preview</div><div class="muted">No live account connected</div></article></section>
-<section class="section"><h2>Investment plan options</h2><div class="plans"><article class="plan"><h3>Elementary</h3><p>Entry-level plan concept. Risk, eligibility, fees and terms would need formal definition.</p><span class="status">CONCEPT ONLY</span></article><article class="plan"><h3>Compound</h3><p>Plan concept for a diversified portfolio approach. No return is promised.</p><span class="status">CONCEPT ONLY</span></article><article class="plan"><h3>Diamond</h3><p>Higher-tier plan concept, subject to suitability and approved product terms.</p><span class="status">CONCEPT ONLY</span></article><article class="plan"><h3>Gold</h3><p>Potential focus on precious metals and related real assets.</p><span class="status">CONCEPT ONLY</span></article><article class="plan"><h3>Platinum</h3><p>Premium plan concept with allocation and risk details still to be designed.</p><span class="status">CONCEPT ONLY</span></article></div></section>
-<section class="section"><h2>Portfolio allocation preview</h2><div class="plans"><article class="plan"><h3>Digital assets</h3><p>Bitcoin and other digital assets</p><span class="status">NO LIVE HOLDINGS</span></article><article class="plan"><h3>Real estate</h3><p>Property and real-asset exposure</p><span class="status">NO LIVE HOLDINGS</span></article><article class="plan"><h3>Precious metals</h3><p>Gold and related metals</p><span class="status">NO LIVE HOLDINGS</span></article></div></section>
-<section class="section"><h2>Recent account activity</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>18 Dec 2026</td><td>Example allocation</td><td>$2,000.00</td><td>Sample</td></tr><tr><td>12 Dec 2026</td><td>Example portfolio update</td><td>—</td><td>Sample</td></tr><tr><td>05 Dec 2026</td><td>Example contribution</td><td>$500.00</td><td>Sample</td></tr></tbody></table></div><div class="actions"><button class="btn primary" onclick="demoAction()">Request a deposit</button><button class="btn secondary" onclick="demoAction()">Request a withdrawal</button></div><p class="muted">These controls are demonstrations only and do not initiate financial transactions.</p></section>
-<section class="section"><h2>Account access preview</h2><p class="muted">The sign-in screen below is a design preview only. It does not authenticate users.</p><button class="btn secondary" onclick="showLogin()">View sign-in screen</button></section>
+<header>NEXO GLOBAL</header>
+<main>
+<section class="card" id="authPanel">
+<h1>Customer Portal</h1>
+<p>Create your customer account or sign in securely.</p>
+
+<div id="registerFields">
+<label for="fullName">Full name</label>
+<input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name">
 </div>
-<div id="login" class="hidden"><div class="formbox"><a class="back" href="#" onclick="showDashboard();return false">← Back to dashboard</a><h2>Welcome back</h2><p>Sign-in screen preview only. Do not enter a real password.</p><label for="email">Email address</label><input id="email" type="email" placeholder="name@example.com" autocomplete="off"><label for="password">Password (demo field)</label><input id="password" type="password" placeholder="Not connected" autocomplete="off"><button class="btn primary" onclick="demoAction()">Preview sign in</button><p>No credentials are checked, stored or sent.</p></div></div>
+
+<label for="email">Email address</label>
+<input id="email" type="email" autocomplete="email" placeholder="Enter your email">
+
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+
+<button id="signupButton" type="button">Create account</button>
+<button id="loginButton" class="secondary" type="button">Sign in</button>
+<p id="message" class="notice" aria-live="polite"></p>
+</section>
+
+<section class="card hidden" id="dashboard">
+<h1>Welcome to NEXO GLOBAL</h1>
+<p id="customerEmail"></p>
+<p>Your customer account is signed in.</p>
+<p class="notice">Your portfolio information will appear here when the secure investment-record system is ready.</p>
+<button id="logoutButton" type="button">Log out</button>
+</section>
 </main>
-<footer class="foot"><div class="wrap"><strong>NEXO GLOBAL</strong><p>This prototype is not an investment offer, financial service or live customer account. All figures and activity are fictional. Investments can lose value, including principal. Do not send money or provide passwords, banking information or wallet recovery phrases through this demonstration.</p></div></footer>
+
 <script>
-function demoAction(){alert('Demo only. No account, deposit, withdrawal or transaction has been created.');}
-function showLogin(){document.getElementById('dashboard').classList.add('hidden');document.getElementById('login').classList.remove('hidden');window.scrollTo(0,0)}
-function showDashboard(){document.getElementById('login').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');window.scrollTo(0,0)}
+const SUPABASE_URL = "https://wexyfnmalzjjzhobvfqh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jubjyaUFoJL3eRf52mmrkA_8X_WdmRJ";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const message = document.getElementById("message");
+const authPanel = document.getElementById("authPanel");
+const dashboard = document.getElementById("dashboard");
+
+document.getElementById("signupButton").addEventListener("click", async () => {
+  const name = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!name || !email || password.length < 8) {
+    message.textContent = "Enter your name, a valid email and a password of at least 8 characters.";
+    return;
+  }
+
+  message.textContent = "Creating your account...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    message.textContent = "Account created successfully.";
+  } else {
+    message.textContent = "Account created. Please check your email and confirm your address before signing in.";
+  }
+});
+
+document.getElementById("loginButton").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Signing in...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) message.textContent = error.message;
+});
+
+function showSignedIn(user) {
+  authPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("customerEmail").textContent = user.email || "";
+}
+
+function showSignedOut() {
+  dashboard.classList.add("hidden");
+  authPanel.classList.remove("hidden");
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (session && session.user) {
+    showSignedIn(session.user);
+  } else {
+    showSignedOut();
+  }
+});
+
+async function checkSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (!error && data.session) {
+    showSignedIn(data.session.user);
+  } else {
+    showSignedOut();
+  }
+}
+
+checkSession();
 </script>
-</body></html>
+</body>
+</html>
