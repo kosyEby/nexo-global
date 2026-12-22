@@ -52,6 +52,12 @@ button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:7px;backgr
 <p id="customerEmail"></p>
 <p>Your customer account is signed in.</p>
 <p class="notice">Your portfolio information will appear here when the secure investment-record system is ready.</p>
+  <hr>
+<h2>Available Investment Plans</h2>
+<p>Explore our available investment plans below.</p>
+<div id="investmentPlans">
+  <p>Loading investment plans...</p>
+</div>
 <button id="logoutButton" type="button">Log out</button>
 </section>
 </main>
@@ -159,7 +165,40 @@ async function checkSession() {
     showSignedOut();
   }
 }
+async function loadInvestmentPlans() {
+  const container = document.getElementById("investmentPlans");
 
+  container.innerHTML = "<p>Loading investment plans...</p>";
+
+  const { data, error } = await supabaseClient
+    .from("Investment_plans")
+    .select("plan_name, minimum_amount, maximum_amount, duration_days, return_rate, return_period")
+    .eq("is_active", true)
+    .order("id");
+
+  if (error) {
+    container.innerHTML = "<p>Unable to load investment plans. Please try again later.</p>";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = "<p>No active investment plans are available.</p>";
+    return;
+  }
+
+  container.innerHTML = data.map(plan => `
+    <div class="card" style="margin:15px 0;padding:18px;border:1px solid #7185a5;border-radius:10px">
+      <h3>${plan.plan_name}</h3>
+      <p>Minimum investment: $${Number(plan.minimum_amount).toLocaleString()}</p>
+      <p>Duration: ${plan.duration_days} days</p>
+      ${plan.maximum_amount !== null ? `<p>Maximum investment: $${Number(plan.maximum_amount).toLocaleString()}</p>` : ""}
+      ${plan.return_rate !== null ? `<p>Listed return rate: ${plan.return_rate}% ${plan.return_period || ""}</p>` : ""}
+    </div>
+  `).join("");
+}
+
+loadInvestmentPlans();
 checkSession();
 </script>
 </body>
