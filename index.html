@@ -3,169 +3,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Nexo Global — an educational investment research and portfolio demonstration.">
-<title>Nexo Global | Investment Research</title>
+<meta name="description" content="NEXO GLOBAL - Explore investment opportunities across global markets.">
+<title>NEXO GLOBAL | Global Investment</title>
 <style>
-:root{--navy:#08152d;--navy2:#102448;--panel:#142b50;--gold:#e9c66b;--gold2:#f5dda0;--ink:#f5f7fb;--muted:#b7c3d5;--line:rgba(255,255,255,.12);--green:#70d6a0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f6fa;color:#14213a;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-.top{background:var(--navy);color:var(--ink);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.mark{width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:700}
-.links{display:flex;align-items:center;gap:25px;color:#d5deeb;font-size:14px}.links a:hover{color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:10px;padding:12px 18px;font-weight:750;font-size:14px;cursor:pointer;transition:.2s}
-.btn-gold{background:var(--gold);color:#17223a}.btn-gold:hover{background:var(--gold2);transform:translateY(-1px)}
-.btn-outline{border-color:rgba(255,255,255,.28);color:white;background:transparent}.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px;font-size:20px}
-.hero{background:radial-gradient(circle at 85% 20%,#244675 0,transparent 35%),linear-gradient(120deg,#08152d,#102b54);color:white;padding:82px 0 70px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px}
-.eyebrow{color:var(--gold);font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(38px,5.2vw,62px);line-height:1.08;letter-spacing:-2px;margin:18px 0}
-.hero p{color:#c5d0e0;font-size:17px;max-width:590px;margin:0 0 26px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.note{font-size:12px;color:#aab8cc;margin-top:20px}
-.preview{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:25px;box-shadow:0 25px 70px rgba(0,0,0,.22)}
-.preview-head{display:flex;justify-content:space-between;align-items:center;color:#d7e1ef;font-size:13px}
-.pill{display:inline-block;background:rgba(112,214,160,.15);color:#9ce5bd;padding:6px 11px;border-radius:99px;font-size:10px;font-weight:850;letter-spacing:1px}
-.balance{font-size:clamp(32px,4vw,44px);font-weight:850;letter-spacing:-1.5px;margin:20px 0 0}
-.sub{font-size:12px;color:#b8c5d8}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.stat{padding:14px;background:rgba(5,16,35,.32);border:1px solid rgba(255,255,255,.1);border-radius:12px}
-.stat span{display:block;color:#b8c5d8;font-size:11px}.stat strong{font-size:17px}
-section{padding:70px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 34px}.section-head h2{font-size:clamp(27px,3.5vw,38px);line-height:1.15;margin:10px 0;color:#12213b;letter-spacing:-1px}.section-head p{color:#65738a;margin:0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:white;border:1px solid #e4e9f1;border-radius:16px;padding:23px;box-shadow:0 8px 24px rgba(20,40,75,.045)}
-.icon{width:43px;height:43px;border-radius:12px;background:#f8f1df;color:#8d6b20;display:grid;place-items:center;font-weight:900;font-size:18px}
-.card h3{margin:15px 0 6px;color:#172743;font-size:18px}.card p{margin:0;color:#68768c;font-size:14px}
-.info-band{background:#eaf0f8}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.info-grid h2{font-size:34px;line-height:1.2;color:#142542;margin:10px 0}
-.checks{display:grid;gap:13px;margin-top:20px}.check{display:flex;gap:11px;color:#42516a;font-size:14px}.check b{color:#2c8d62}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:22px;border:1px solid #e3e8f0;border-radius:15px;background:white}.num{font-size:12px;color:#a27b25;font-weight:900;letter-spacing:1px}.step h3{margin:8px 0;color:#1b2b48}.step p{margin:0;color:#68768c;font-size:14px}
-.cta{background:var(--navy);color:white;padding:55px 0}.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{margin:0 0 8px;font-size:30px}.cta p{margin:0;color:#b8c5d8}
-footer{background:#061126;color:#aab8cc;padding:35px 0 25px;font-size:13px}.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot strong{color:white}.disclaimer{border-top:1px solid rgba(255,255,255,.12);margin-top:25px;padding-top:20px;font-size:11px;line-height:1.7;color:#8f9db2}
-.modal{display:none;position:fixed;inset:0;background:rgba(2,9,22,.72);z-index:30;padding:20px;align-items:center;justify-content:center}.modal.show{display:flex}.modal-box{width:min(440px,100%);background:white;border-radius:18px;padding:27px;position:relative}.modal-box h2{margin:0 0 6px;color:#142542}.modal-box p{margin:0 0 18px;color:#69768a;font-size:13px}.close{position:absolute;right:16px;top:12px;border:0;background:#edf1f6;border-radius:8px;padding:6px 10px;font-size:18px}
-.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:750;color:#43516a}.field input{width:100%;padding:12px;border:1px solid #d9e0ea;border-radius:9px;font:inherit}.form-note{font-size:11px;color:#7a879a;margin-top:12px}
-@media(max-width:760px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#0b1b36;padding:18px 4%;flex-direction:column;align-items:flex-start;border-top:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav>.btn{display:none}.hero{padding:58px 0}.hero-grid,.info-grid{grid-template-columns:1fr;gap:30px}.cards,.steps{grid-template-columns:1fr}.cta-inner{align-items:flex-start;flex-direction:column}section{padding:55px 0}}
+:root {
+  --navy:#07182e;
+  --navy2:#102b4b;
+  --gold:#d6ad55;
+  --white:#ffffff;
+  --light:#f5f7fb;
+  --text:#26364a;
+  --muted:#718096;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.65}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:20}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px;color:white}
+.brand span{color:var(--gold)}
+nav{display:flex;align-items:center;gap:17px}
+nav a{font-size:13px;color:#e3eaf3}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid #52647b;color:white;padding:8px 12px;border-radius:6px;font-size:22px}
+.btn{display:inline-block;padding:12px 20px;border-radius:5px;font-weight:700;font-size:14px}
+.gold{background:var(--gold);color:#14243a}
+.outline{border:1px solid var(--gold);color:white}
+.hero{background:linear-gradient(110deg,rgba(4,17,34,.96),rgba(12,43,72,.83)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;padding:105px 0}
+.hero-content{max-width:760px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.12;margin:18px 0}
+.hero p{font-size:18px;color:#d6dfeb;max-width:650px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+section{padding:75px 0;scroll-margin-top:85px}
+.section-head{text-align:center;max-width:760px;margin:0 auto 38px}
+.section-head h2{font-size:34px;color:var(--navy);margin:8px 0}
+.section-head p{color:var(--muted)}
+.about-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.panel{background:var(--light);padding:30px;border-radius:10px}
+.panel h3{color:var(--navy)}
+.info-band{background:#edf2f8;padding:30px;border-left:4px solid var(--gold);border-radius:7px;margin-top:20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid #e2e7ef;border-radius:10px;padding:26px;box-shadow:0 8px 25px rgba(15,35,60,.05)}
+.card .symbol{font-size:30px;color:#b58b36}
+.card h3{color:var(--navy);margin:10px 0}
+.card p{color:var(--muted);font-size:14px;margin-bottom:0}
+.light-section{background:var(--light)}
+.plan{border-top:4px solid var(--gold)}
+.plan .minimum{font-size:13px;color:var(--muted)}
+.plan .plan-link{display:inline-block;margin-top:18px;color:#8a6727;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{padding:25px;background:white;border-radius:9px;border:1px solid #e3e8ef}
+.number{font-size:13px;color:#a47c30;font-weight:800;letter-spacing:1px}
+.step h3{color:var(--navy)}
+.faq-item{padding:20px 0;border-bottom:1px solid #dfe5ed}
+.faq-item h3{font-size:17px;color:var(--navy);margin:0 0 8px}
+.faq-item p{margin:0;color:var(--muted)}
+.cta{background:var(--navy);color:white;text-align:center;padding:65px 0}
+.cta h2{font-size:32px;margin:0 0 10px}
+.cta p{color:#c7d2df}
+.contact-box{background:var(--light);padding:28px;border-radius:10px}
+.contact-box p{margin:8px 0}
+footer{background:#041020;color:#c4cfdd;padding:38px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3,footer strong{color:white}
+footer a{display:block;margin:7px 0;font-size:14px}
+.copyright{border-top:1px solid #26364a;margin-top:28px;padding-top:18px;font-size:12px}
+.notice{font-size:12px;color:#aebdce;line-height:1.7;margin-top:20px}
+@media(max-width:850px){
+ nav{display:none;position:absolute;top:78px;left:0;right:0;background:var(--navy2);padding:18px 5%;flex-direction:column;align-items:flex-start}
+ nav.open{display:flex}
+ .menu{display:block}
+ .nav>.btn{display:none}
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .hero{padding:75px 0}
+ section{padding:55px 0}
+ .cards,.steps,.about-grid,.contact-grid,.footer-grid{grid-template-columns:1fr}
+ .section-head h2{font-size:28px}
+}
 </style>
 </head>
 <body>
-<header class="top">
+
+<header>
  <div class="wrap nav">
-  <a class="brand" href="#home"><span class="mark">N</span><span>NEXO GLOBAL<small>INVESTMENT EDUCATION</small></span></a>
-  <nav class="links" id="navlinks"><a href="#opportunities">Explore</a><a href="#approach">Our approach</a><a href="#how">How it works</a><a href="#disclosures">Disclosures</a><a href="customer-portal.html">Create account</a></nav>
-  <a class="btn btn-gold" href="#opportunities">Explore platform</a>
-  <a class="btn btn-gold" href="customer-portal.html">Create account</a>
-  <button class="menu" aria-label="Open menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+  <a class="brand" href="#home">NEXO <span>GLOBAL</span></a>
+  <nav id="navigation">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#contact">Contact</a>
+   <a href="#services">Our Services</a>
+   <a href="#plans">Investment Plans</a>
+   <a href="#faq">FAQ</a>
+   <a href="customer-portal.html">Login</a>
+   <a href="customer-portal.html">Sign Up</a>
+  </nav>
+  <a class="btn gold" href="customer-portal.html">Client Portal</a>
+  <button class="menu" onclick="document.getElementById('navigation').classList.toggle('open')" aria-label="Open navigation">☰</button>
  </div>
 </header>
-<main id="home">
-<section class="hero">
- <div class="wrap hero-grid">
-  <div>
-   <div class="eyebrow">A clearer way to explore investing</div>
-   <h1>Make informed decisions about your financial future.</h1>
-   <p>Explore investment concepts, understand risk and research different markets through one clear, easy-to-use educational experience.</p>
-   <div class="actions"><a class="btn btn-gold" href="#opportunities">Explore opportunities</a><button class="btn btn-outline" onclick="openDemo()">View demo account</button></div>
-   <a class="btn btn-gold" href="customer-portal.html" style="margin-top:16px;">Create account</a>
-   <div class="note">Educational demonstration only. No real investments or deposits are accepted on this website.</div>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-content">
+  <div class="eyebrow">Your global investment journey</div>
+  <h1>Explore Opportunities. Build Your Financial Future.</h1>
+  <p>NEXO GLOBAL connects investors with information and opportunities across selected global asset markets, including digital assets and real estate.</p>
+  <div class="actions">
+   <a class="btn gold" href="#services">Explore Our Services</a>
+   <a class="btn outline" href="customer-portal.html">Access Client Portal</a>
   </div>
-  <aside class="preview" aria-label="Sample portfolio preview">
-   <div class="preview-head"><span>PORTFOLIO OVERVIEW</span><span class="pill">DEMO ACCOUNT</span></div>
-   <div class="sub" style="margin-top:25px">Illustrative sample balance</div>
-   <div class="balance">$10,000.00</div>
-   <div class="sub">Simulated funds only · Not a real account balance</div>
-   <div class="stats"><div class="stat"><span>Account type</span><strong>Sample</strong></div><div class="stat"><span>Portfolio status</span><strong style="color:var(--green)">Preview</strong></div></div>
-  </aside>
  </div>
 </section>
+
 <section id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">ABOUT US</div>
-      <h2>About NEXO GLOBAL</h2>
-      <p>
-        NEXO GLOBAL is an international investment-focused company
-        with a vision to connect clients with opportunities across
-        global markets.
-      </p>
-    </div>
-
-    <div class="info-band">
-      <h2>Our Mission</h2>
-      <p>
-        To provide access to investment opportunities across
-        cryptocurrency, real estate, stocks, ETFs and other selected
-        asset markets through research, transparency and responsible
-        investment management.
-      </p>
-
-      <h2>Our Vision</h2>
-      <p>
-        To build a trusted international company recognized for
-        innovation, integrity and responsible investment practices.
-      </p>
-    </div>
-  </div>
-</section>
- <section id="opportunities">
  <div class="wrap">
-  <div class="section-head"><div class="eyebrow">Explore the markets</div><h2>Learn about different investment categories</h2><p>Build your understanding before making financial decisions. Every asset class carries its own risks.</p></div>
+  <div class="section-head">
+   <div class="eyebrow">Who we are</div>
+   <h2>About NEXO GLOBAL</h2>
+   <p>An international investment-focused company with a vision to connect clients with opportunities across global markets.</p>
+  </div>
+  <div class="about-grid">
+   <div>
+    <h3>Our Mission</h3>
+    <p>To provide access to investment opportunities across cryptocurrency, real estate, stocks, ETFs and other selected asset markets through research, transparency and responsible investment management.</p>
+    <h3>Our Vision</h3>
+    <p>To build a trusted international company recognized for innovation, integrity and responsible investment practices.</p>
+   </div>
+   <div class="panel">
+    <h3>Our Commitment</h3>
+    <p>We believe informed decisions begin with clear information, careful research and an understanding of investment risk.</p>
+    <p>Our approach emphasizes transparency, thoughtful evaluation and communication with clients.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="light-section" id="services">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Our expertise</div>
+   <h2>Services We Offer</h2>
+   <p>Explore selected asset categories and investment markets.</p>
+  </div>
   <div class="cards">
-   <article class="card"><div class="icon">₿</div><h3>Cryptocurrency</h3><p>Learn how digital assets such as Bitcoin work, how crypto markets operate and why prices can be highly volatile.</p></article>
-   <article class="card"><div class="icon">↗</div><h3>Stocks &amp; ETFs</h3><p>Understand shares, exchange-traded funds, diversification and the relationship between risk and potential return.</p></article>
-   <article class="card"><div class="icon">◆</div><h3>Fixed income</h3><p>Explore bonds, interest rates, credit risk and how fixed-income investments may fit into a diversified portfolio.</p></article>
-   <article class="card"><div class="icon">⌂</div><h3>Real assets</h3><p>Learn about property and other tangible assets, including liquidity, valuation and ownership considerations.</p></article>
-   <article class="card"><div class="icon">◎</div><h3>Commodities</h3><p>Discover how markets for resources such as gold and energy respond to supply, demand and global events.</p></article>
-   <article class="card"><div class="icon">▤</div><h3>Portfolio basics</h3><p>Study asset allocation, diversification, time horizons and the importance of understanding your own risk tolerance.</p></article>
+   <article class="card"><div class="symbol">₿</div><h3>Cryptocurrency</h3><p>Explore digital assets, blockchain technology and the risks associated with cryptocurrency markets.</p></article>
+   <article class="card"><div class="symbol">⌂</div><h3>Real Estate</h3><p>Explore property investment opportunities, ownership structures and real estate market considerations.</p></article>
+   <article class="card"><div class="symbol">▥</div><h3>Stocks & ETFs</h3><p>Learn about shares, exchange-traded funds, diversification and market exposure.</p></article>
+   <article class="card"><div class="symbol">◆</div><h3>Precious Metals</h3><p>Explore gold and other precious metals and the factors that influence their markets.</p></article>
+   <article class="card"><div class="symbol">◈</div><h3>Commodities</h3><p>Understand commodity markets, including energy and other resources.</p></article>
+   <article class="card"><div class="symbol">▤</div><h3>Portfolio Strategy</h3><p>Understand asset allocation, diversification, investment objectives and risk management.</p></article>
   </div>
  </div>
 </section>
-<section class="info-band" id="approach">
- <div class="wrap info-grid">
-  <div><div class="eyebrow">A more informed approach</div><h2>Clarity first. Risk awareness always.</h2><p style="color:#65738a">Good financial decisions start with understanding what you are considering, what could go wrong and whether an opportunity fits your circumstances.</p>
-   <div class="checks"><div class="check"><b>✓</b><span>Understand the product before committing money.</span></div><div class="check"><b>✓</b><span>Compare fees, liquidity, volatility and potential loss.</span></div><div class="check"><b>✓</b><span>Be cautious of guaranteed-return claims and pressure to act quickly.</span></div></div>
+
+<section id="plans">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Investment opportunities</div>
+   <h2>Investment Plans</h2>
+   <p>Explore the NEXO GLOBAL plan categories. Contact our team for current terms, eligibility and applicable disclosures.</p>
   </div>
-  <div class="card"><div class="icon">!</div><h3>Important risk reminder</h3><p>All investments involve risk, including possible loss of principal. Cryptocurrency and other volatile assets can experience significant price movements. Past performance does not guarantee future results. Consider independent professional advice before making investment decisions.</p></div>
+  <div class="cards">
+   <article class="card plan"><h3>Elementary Plan</h3><p>Explore our entry-level investment offering and its applicable terms.</p><a class="plan-link" href="customer-portal.html">Client Portal →</a></article>
+   <article class="card plan"><h3>Compound Plan</h3><p>Review the plan structure, investment period and relevant conditions.</p><a class="plan-link" href="customer-portal.html">Client Portal →</a></article>
+   <article class="card plan"><h3>Diamond Plan</h3><p>Explore a premium plan category and its eligibility requirements.</p><a class="plan-link" href="customer-portal.html">Client Portal →</a></article>
+   <article class="card plan"><h3>Gold Plan</h3><p>Review the investment structure and current plan information.</p><a class="plan-link" href="customer-portal.html">Client Portal →</a></article>
+   <article class="card plan"><h3>Platinum Plan</h3><p>Explore the premium plan category and its applicable investment terms.</p><a class="plan-link" href="customer-portal.html">Client Portal →</a></article>
+  </div>
+  <p class="notice">Plan names are presented for information. Availability, minimums, terms and returns must be confirmed in the applicable official plan documents. Investment returns are not guaranteed.</p>
  </div>
 </section>
-<section id="how">
- <div class="wrap"><div class="section-head"><div class="eyebrow">Getting started</div><h2>Three steps to a better-informed decision</h2><p>Use this educational platform to build knowledge at your own pace.</p></div>
- <div class="steps"><article class="step"><div class="num">01 / LEARN</div><h3>Explore the basics</h3><p>Read about asset classes, market mechanics and common investment terms.</p></article><article class="step"><div class="num">02 / ASSESS</div><h3>Understand the risks</h3><p>Review volatility, fees, liquidity, time horizon and the possibility of loss.</p></article><article class="step"><div class="num">03 / RESEARCH</div><h3>Make your own assessment</h3><p>Compare reliable sources and seek qualified advice where appropriate.</p></article></div>
+
+<section class="light-section" id="how">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Getting started</div>
+   <h2>Three Steps to Get Started</h2>
+   <p>Begin by understanding the opportunities and the risks involved.</p>
+  </div>
+  <div class="steps">
+   <article class="step"><div class="number">01 / EXPLORE</div><h3>Explore the options</h3><p>Learn about the services and investment categories available.</p></article>
+   <article class="step"><div class="number">02 / REVIEW</div><h3>Review the details</h3><p>Read the relevant plan information, eligibility criteria and risk disclosures.</p></article>
+   <article class="step"><div class="number">03 / CONNECT</div><h3>Contact our team</h3><p>Ask questions and obtain the information you need before making a decision.</p></article>
+  </div>
  </div>
 </section>
-<section class="cta" id="disclosures"><div class="wrap cta-inner"><div><h2>Knowledge is a valuable first step.</h2><p>Explore the educational resources and take time to understand the risks.</p></div><a class="btn btn-gold" href="#opportunities">Explore categories</a></div></section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Help centre</div>
+   <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-item"><h3>What is NEXO GLOBAL?</h3><p>NEXO GLOBAL is an investment-focused company providing information about selected asset markets and investment opportunities.</p></div>
+  <div class="faq-item"><h3>What types of assets are covered?</h3><p>Our areas of focus include cryptocurrency, real estate, stocks, ETFs, precious metals and other selected markets.</p></div>
+  <div class="faq-item"><h3>How do I access my account?</h3><p>Use the Login or Sign Up links to access the NEXO GLOBAL customer portal.</p></div>
+  <div class="faq-item"><h3>Are investment returns guaranteed?</h3><p>No. Investment values and returns can fluctuate, and losses, including loss of principal, are possible. Review all relevant terms and risks before making an investment decision.</p></div>
+  <div class="faq-item"><h3>How can I contact NEXO GLOBAL?</h3><p>Use the contact details below to reach our team.</p></div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="wrap">
+  <h2>Take the Next Step</h2>
+  <p>Explore our services and access your NEXO GLOBAL customer portal.</p>
+  <a class="btn gold" href="customer-portal.html">Visit Client Portal</a>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Get in touch</div>
+   <h2>Contact NEXO GLOBAL</h2>
+   <p>For general enquiries and information about our services, contact our team.</p>
+  </div>
+  <div class="contact-box">
+   <p><strong>Email:</strong> <a href="mailto:nexoglobalhq2019@gmail.com">nexoglobalhq2019@gmail.com</a></p>
+   <p><strong>Customer access:</strong> <a href="customer-portal.html">NEXO GLOBAL Client Portal</a></p>
+  </div>
+ </div>
+</section>
 </main>
+
 <footer>
  <div class="wrap">
-  <div class="foot"><div><strong>NEXO GLOBAL</strong><br>Investment education demonstration
-   <br>Contact: <a href="mailto:nexoglobalhq2019@gmail.com">nexoglobalhq2019@gmail.com</a>
-  </div><div><a href="#opportunities">Explore</a> &nbsp;·&nbsp; <a href="#approach">Our approach</a> &nbsp;·&nbsp; <a href="#disclosures">Risk disclosures</a></div></div>
-  <div class="disclaimer"><strong>Important notice:</strong> This website is an educational and visual demonstration only. It is not a bank, broker, exchange, investment adviser or offer to buy or sell financial products. No real account creation, deposits, withdrawals, trading or investment services are available. Figures shown are illustrative and simulated, not actual customer funds or performance. Investing involves risk, including loss of principal. Do your own research and consult a suitably qualified, independent professional before making financial decisions. Do not send money or share passwords or wallet recovery phrases with anyone claiming to operate this demo. Nexo Global is an independent project and is not affiliated with or endorsed by Nexo or any other financial institution.</div>
+  <div class="footer-grid">
+   <div><h3>NEXO GLOBAL</h3><p>Connecting clients with information and opportunities across global markets.</p></div>
+   <div><strong>Explore</strong><a href="#home">Home</a><a href="#about">About</a><a href="#services">Our Services</a><a href="#plans">Investment Plans</a></div>
+   <div><strong>Information</strong><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="customer-portal.html">Login / Sign Up</a></div>
+  </div>
+  <div class="notice">Important notice: Investments involve risk, including possible loss of principal. Past performance does not guarantee future results. Review all applicable terms and disclosures and seek independent professional advice where appropriate. NEXO GLOBAL is not affiliated with Nexo or any other financial institution unless expressly stated.</div>
+  <div class="copyright">©️ 2026 NEXO GLOBAL. All rights reserved.</div>
  </div>
 </footer>
-<div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeDemo()">
- <div class="modal-box"><button class="close" onclick="closeDemo()" aria-label="Close">×</button><h2 id="modalTitle">Demo account preview</h2><p>This is a visual demonstration. Account registration and financial transactions are not enabled.</p>
-  <div class="field"><label for="demoName">Name (optional)</label><input id="demoName" placeholder="Your name"></div>
-  <div class="field"><label for="demoEmail">Email (optional)</label><input id="demoEmail" type="email" placeholder="you@example.com"></div>
-  <button class="btn btn-gold" style="width:100%" onclick="closeDemo();alert('This is a demonstration only. No account has been created and no information has been submitted.')">Continue to demo</button>
-  <div class="form-note">Do not enter passwords, banking details, card numbers or crypto wallet recovery phrases.</div>
- </div>
-</div>
-<script>
-function openDemo(){document.getElementById('demoModal').classList.add('show')}
-function closeDemo(){document.getElementById('demoModal').classList.remove('show')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDemo()});
-</script>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://wexyfnmalzjjzhobvfqh.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jubjyaUFoJL3eRf52mmrkA_8X_WdmRJ";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+<script>
+document.querySelectorAll('#navigation a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navigation').classList.remove('open');
+ });
+});
 </script>
 </body>
 </html>
