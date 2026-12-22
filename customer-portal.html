@@ -37,7 +37,10 @@ button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:7px;backgr
 <input id="email" type="email" autocomplete="email" placeholder="Enter your email">
 
 <label for="password">Password</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+<div style="display:flex;gap:8px;align-items:center">
+<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" style="flex:1;min-width:0">
+<button id="togglePassword" type="button" style="width:auto">Show</button>
+</div>
 
 <button id="signupButton" type="button">Create account</button>
 <button id="loginButton" class="secondary" type="button">Sign in</button>
@@ -65,7 +68,12 @@ const supabaseClient = window.supabase.createClient(
 const message = document.getElementById("message");
 const authPanel = document.getElementById("authPanel");
 const dashboard = document.getElementById("dashboard");
-
+document.getElementById("togglePassword").addEventListener("click", () => {
+  const field = document.getElementById("password");
+  const show = field.type === "password";
+  field.type = show ? "text" : "password";
+  document.getElementById("togglePassword").textContent = show ? "Hide" : "Show";
+});
 document.getElementById("signupButton").addEventListener("click", async () => {
   const name = document.getElementById("fullName").value.trim();
   const email = document.getElementById("email").value.trim();
