@@ -197,24 +197,33 @@ footer a{color:#d6ad55;text-decoration:none;margin:8px}
   draw();
   setInterval(draw,1100);
 
-  const section=document.getElementById('nexo-live');
-  const number=section.querySelector('.nexo-number');
-  let counted=false;
-  const observer=new IntersectionObserver(entries=>{
-    if(entries[0].isIntersecting&&!counted){
-      counted=true;
-      const target=Number(number.dataset.value);
-      const start=performance.now();
-      function count(now){
-        const progress=Math.min((now-start)/1800,1);
-        number.textContent=Math.floor(target*progress).toLocaleString('en-US')+'+';
-        if(progress<1)requestAnimationFrame(count);
+  const section = document.getElementById('nexo-live');
+const numbers = section.querySelectorAll('.nexo-number');
+
+const observer = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    numbers.forEach(number => {
+      const target = Number(number.dataset.value);
+      const start = performance.now();
+
+      function count(now) {
+        const progress = Math.min((now - start) / 1800, 1);
+        number.textContent =
+          Math.floor(target * progress).toLocaleString('en-US') + '+';
+
+        if (progress < 1) {
+          requestAnimationFrame(count);
+        }
       }
+
       requestAnimationFrame(count);
-      observer.disconnect();
-    }
-  });
-  observer.observe(section);
+    });
+
+    observer.disconnect();
+  }
+});
+
+observer.observe(section);
 })();
 </script>
 <section style="background:#102b4b;color:white;padding:55px 25px;text-align:center;margin-top:30px;border-radius:12px">
